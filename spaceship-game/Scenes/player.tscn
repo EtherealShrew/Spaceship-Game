@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bftl88bkn1bux"]
+
+[ext_resource type="Script" uid="uid://behtp6oy3bkvk" path="res://Scenes/PlayerController.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://8gv6f5nk4phs" path="res://Assets/player_ship_sprite.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="2_fkybt"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="3_x3wgy"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="4_3smsa"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l7q2q"]
+radius = 13.0
+height = 102.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1115236317]
+script = ExtResource("1_cvnsp")
+
+[node name="StateChart" type="Node" parent="." unique_id=1754073668]
+script = ExtResource("2_fkybt")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="MovementState" type="Node" parent="StateChart" unique_id=1047540856]
+script = ExtResource("3_x3wgy")
+initial_state = NodePath("Normal")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Normal" type="Node" parent="StateChart/MovementState" unique_id=1302546177]
+script = ExtResource("4_3smsa")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="Dash" type="Node" parent="StateChart/MovementState" unique_id=1589616845]
+script = ExtResource("4_3smsa")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1452824708]
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_l7q2q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=292655202]
+texture_filter = 1
+texture = ExtResource("1_v0iea")
+
+[node name="ThrusterPointR" type="Marker2D" parent="." unique_id=423894825]
+position = Vector2(19, 0)
+
+[node name="ThrusterPointL" type="Marker2D" parent="." unique_id=1989505809]
+position = Vector2(-19, 0)
+
+[node name="ThrusterPointMain" type="Marker2D" parent="." unique_id=388576099]
+position = Vector2(0, 42)

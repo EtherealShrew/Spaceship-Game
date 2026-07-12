@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c3jjnq05tbtx2"]
+
+[ext_resource type="PackedScene" uid="uid://bftl88bkn1bux" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://cvoavtj4r7emg" path="res://Assets/backdrop_sprite.png" id="2_bo1nx"]
+
+[node name="Main" type="Node2D" unique_id=2119843830]
+
+[node name="BackdropSprite" type="Sprite2D" parent="." unique_id=885271486]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bo1nx")
+
+[node name="Player" parent="." unique_id=1115236317 instance=ExtResource("1_jjgbg")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=157978191]
