@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cvjjjtwj6gsuj"]
+
+[ext_resource type="Script" uid="uid://co70hjyoqvekj" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://7wb0mb0y3f1s" path="res://Assets/Transparent-Gun-Shooting-Bullet-PNG_web.png" id="1_xjght"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l7q2q"]
+radius = 106.666664
+height = 694.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l7q2q"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[node name="Bullet" type="Node2D" unique_id=2113948258]
+script = ExtResource("1_oduel")
+SPEED = 75
+PUSH_FORCE = 10.0
+DAMAGE = 10.0
+
+[node name="BulletSprite" type="Sprite2D" parent="." unique_id=2050977488]
+texture_filter = 1
+texture_repeat = 1
+rotation = -1.579523
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("1_xjght")
+offset = Vector2(350, 0)
+flip_h = true
+
+[node name="CollisionArea" type="Area2D" parent="." unique_id=501514179]
+rotation = -1.5707964
+
+[node name="BulletCollision" type="CollisionShape2D" parent="CollisionArea" unique_id=2098862180]
+position = Vector2(26, 0.4)
+rotation = 1.5707964
+scale = Vector2(0.075, 0.075)
+shape = SubResource("CapsuleShape2D_l7q2q")
+debug_color = Color(0.95546573, 2.0214916e-06, 0.54561543, 0.41960785)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=23236386]
+position = Vector2(-1, -27)
+scale = Vector2(5.2799993, 9.360001)
+rect = Rect2(-10.416668, -10.576922, 21.02273, 22.222221)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=266461978]
+visible = false
+amount = 44
+lifetime = 7.3999999999999995
+randomness = 1.0
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_l7q2q")
+
+[connection signal="body_entered" from="CollisionArea" to="." method="_on_collision_area_body_entered"]
+[connection signal="body_exited" from="CollisionArea" to="." method="_on_collision_area_body_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

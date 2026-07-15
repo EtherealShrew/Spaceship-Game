@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://c3jjnq05tbtx2"]
 
-[ext_resource type="PackedScene" uid="uid://bftl88bkn1bux" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://ed5vxwj08xkr" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="Texture2D" uid="uid://cvoavtj4r7emg" path="res://Assets/backdrop_sprite.png" id="2_bo1nx"]
 
 [node name="Main" type="Node2D" unique_id=2119843830]
+script = ExtResource("1_8gbba")
+upper_spawn_bound = -900.0
+lower_spawn_bound = -800.0
 
 [node name="BackdropSprite" type="Sprite2D" parent="." unique_id=885271486]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_bo1nx")
 
-[node name="Player" parent="." unique_id=1115236317 instance=ExtResource("1_jjgbg")]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=157978191]
+[node name="AsteroidTimer" type="Timer" parent="." unique_id=677553932]
+one_shot = true

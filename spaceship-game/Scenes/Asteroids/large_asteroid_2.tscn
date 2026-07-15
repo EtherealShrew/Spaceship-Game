@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cmxa6freskdt5"]
+
+[ext_resource type="PackedScene" uid="uid://cdd1uybngm4wv" path="res://Scenes/Asteroids/base_asteroid.tscn" id="1_epkkr"]
+[ext_resource type="Texture2D" uid="uid://d2brssfnfwerx" path="res://Assets/large_sprite_asteroid_2.png" id="2_cd4df"]
+
+[node name="LargeAsteroid2" unique_id=1288698262 instance=ExtResource("1_epkkr")]
+
+[node name="AsteroidCollision" parent="." index="0" unique_id=1541992454]
+polygon = PackedVector2Array(-37, 6, -29, 15, -24, 20, -18, 30, -13, 38, -1, 45, 9, 46, 24, 46, 34, 43, 41, 36, 44, 26, 43, 18, 39, 9, 39, 9, 32, -1, 30, -8, 30, -20, 26, -30, 22, -35, 16, -41, 7, -45, -4, -47, -9, -46, -20, -40, -29, -31, -34, -24, -37, -17, -39, -4)
+
+[node name="AsteroidSprite" parent="." index="1" unique_id=1869545157]
+texture = ExtResource("2_cd4df")

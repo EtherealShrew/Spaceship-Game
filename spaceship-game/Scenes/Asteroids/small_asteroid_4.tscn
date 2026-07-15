@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dchykcjkksqqj"]
+
+[ext_resource type="PackedScene" uid="uid://cdd1uybngm4wv" path="res://Scenes/Asteroids/base_asteroid.tscn" id="1_pgshi"]
+[ext_resource type="Texture2D" uid="uid://c1c84kwto6dvh" path="res://Assets/small_asteroid_sprite_4.png" id="2_pgshi"]
+
+[node name="SmallAsteroid4" unique_id=1288698262 instance=ExtResource("1_pgshi")]
+max_speed = 600.0
+max_health = 20.0
+
+[node name="AsteroidCollision" parent="." index="0" unique_id=1541992454]
+polygon = PackedVector2Array(-21, 0, -20, -6, -15, -11, -10, -14, -4, -14, 3, -17, 7, -18, 14, -18, 17, -14, 19, -9, 19, -3, 17, 0, 18, 5, 18, 9, 14, 14, 8, 16, 3, 16, -2, 14, -12, 12, -19, 7, -21, 3)
+
+[node name="AsteroidSprite" parent="." index="1" unique_id=1869545157]
+position = Vector2(-1.52, 7.23)
+texture = ExtResource("2_pgshi")
+offset = Vector2(2.93, -8.21)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=1699523728]
+scale = Vector2(0.5, 0.5)
