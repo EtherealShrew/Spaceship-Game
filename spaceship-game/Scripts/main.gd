@@ -54,3 +54,4 @@ func _process(delta: float) -> void:
 	if asteroid_timer.is_stopped():
 		spawn_asteroid()
 		asteroid_timer.start(1.5)
+		

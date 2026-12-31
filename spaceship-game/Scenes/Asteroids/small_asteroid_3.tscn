@@ -6,6 +6,7 @@
 [node name="SmallAsteroid3" unique_id=1288698262 instance=ExtResource("1_23wvp")]
 max_speed = 600.0
 max_health = 20.0
+size = 0
 
 [node name="AsteroidCollision" parent="." index="0" unique_id=1541992454]
 polygon = PackedVector2Array(-16, -11, -15, -15, -10, -19, -2, -17, 6, -11, 13, -1, 19, 10, 19, 14, 17, 16, 1, 16, -9, 14, -14, 9, -16, 3)

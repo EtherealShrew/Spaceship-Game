@@ -2,8 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://cdd1uybngm4wv" path="res://Scenes/Asteroids/base_asteroid.tscn" id="1_epkkr"]
 [ext_resource type="Texture2D" uid="uid://d2brssfnfwerx" path="res://Assets/large_sprite_asteroid_2.png" id="2_cd4df"]
+[ext_resource type="PackedScene" uid="uid://jfp3rpqu7mkp" path="res://Scenes/Asteroids/small_asteroid_1.tscn" id="2_ovto4"]
+[ext_resource type="PackedScene" uid="uid://cedm4ghgmgj2v" path="res://Scenes/Asteroids/small_asteroid_2.tscn" id="3_1l3nu"]
+[ext_resource type="PackedScene" uid="uid://cowlsc3k8obps" path="res://Scenes/Asteroids/small_asteroid_3.tscn" id="4_m5utc"]
+[ext_resource type="PackedScene" uid="uid://dchykcjkksqqj" path="res://Scenes/Asteroids/small_asteroid_4.tscn" id="5_0p2lf"]
 
 [node name="LargeAsteroid2" unique_id=1288698262 instance=ExtResource("1_epkkr")]
+child_variants = Array[PackedScene]([ExtResource("2_ovto4"), ExtResource("3_1l3nu"), ExtResource("4_m5utc"), ExtResource("5_0p2lf")])
 
 [node name="AsteroidCollision" parent="." index="0" unique_id=1541992454]
 polygon = PackedVector2Array(-37, 6, -29, 15, -24, 20, -18, 30, -13, 38, -1, 45, 9, 46, 24, 46, 34, 43, 41, 36, 44, 26, 43, 18, 39, 9, 39, 9, 32, -1, 30, -8, 30, -20, 26, -30, 22, -35, 16, -41, 7, -45, -4, -47, -9, -46, -20, -40, -29, -31, -34, -24, -37, -17, -39, -4)
